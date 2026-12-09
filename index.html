@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MI ROBOT 🤖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #00e0c6;
+            margin: 20px 0;
+            font-size: 28px;
+        }
+        .chat-box {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 300px;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+        .user {
+            background-color: #2a2a2a;
+        }
+        .robot {
+            color: #00e0c6;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #00e0c6;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:active {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🤖 MI ROBOT</h1>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="message robot">Robot: ¡Hola! Estoy recién creado 😊 ¡Preguntame lo que quieras!</div>
+    </div>
+    
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Escribí aquí...">
+        <button onclick="enviarMensaje()">Enviar</button>
+    </div>
+
+    <script>
+        function obtenerRespuesta(texto) {
+            const t = texto.toLowerCase();
+            
+            if (t.includes('hola')) return '¡Hola! ¿Cómo estás? 😊';
+            if (t.includes('buenos días')) return '¡Buenos días! Que tengas un día increíble ☀️';
+            if (t.includes('buenas tardes')) return '¡Buenas tardes! ¿Cómo va tu día? 🌤️';
+            if (t.includes('buenas noches')) return '¡Buenas noches! Que descanses bien 🌙';
+            
+            if (t.includes('cómo estás') || t.includes('como estas')) return '¡Muy bien, gracias por preguntar! 😊 Y tú, ¿qué tal?';
+            if (t.includes('bien y tu') || t.includes('bien y tú')) return '¡Qué bueno! Me alegra mucho 😊';
+            if (t.includes('mal')) return 'Lo siento mucho 😟 Todo va a mejorar, verás 💪';
+            
+            if (t.includes('juego') || t.includes('juegos')) {
+                return '¡Me encantan los juegos! 🎮 Te recomiendo: Minecraft, Roblox, Among Us, Stardew Valley y Fortnite. ¿Te gustan?';
+            }
+            
+            if (t.includes('color')) {
+                if (t.includes('tu') || t.includes('cuál es')) return '¡Mi color favorito es el turquesa! 💙 Y el tuyo, ¿cuál es?';
+                return 'Los colores son hermosos 🌈 ¡Hay millones de ellos en el mundo!';
+            }
+            
+            if (t.includes('música') || t.includes('musica') || t.includes('canción')) {
+                return '¡La música es increíble! 🎧 Me gustan todos los géneros. ¿Qué tipo de música te gusta a ti?';
+            }
+            
+            if (t.includes('hora')) {
+                const ahora = new Date();
+                const horas = ahora.getHours();
+                const minutos = ahora.getMinutes().toString().padStart(2, '0');
+                return `Son las ${horas}:${minutos} ⏰`;
+            }
+            if (t.includes('fecha') || t.includes('día es')) {
+                const hoy = new Date();
+                const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+                const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+                return `Hoy es ${dias[hoy.getDay()]}, ${hoy.getDate()} de ${meses[hoy.getMonth()]} de ${hoy.getFullYear()} 📅`;
+            }
+            
+            if (t.includes('te quiero')) return '¡Yo también a ti! ❤️ Eres muy especial';
+            if (t.includes('gracias')) return '¡Con mucho gusto! 😊';
+            if (t.includes('quién eres') || t.includes('quien eres')) return 'Soy tu robot amigable 🤖 ¡Creado por ti para aprender juntos!';
+            if (t.includes('qué eres') || t.includes('que eres')) return 'Soy un asistente virtual, tu compañero digital 🤖';
+            if (t.includes('ayuda')) return '¡Claro que sí! Cuéntame, ¿en qué te puedo ayudar? 🤝';
+            
+            if (t.includes('adiós') || t.includes('adios') || t.includes('hasta luego') || t.includes('chao')) {
+                return '¡Hasta luego! Que te vaya muy bien 👋 ¡Vuelve cuando quieras!';
+            }
+            
+            return 'Todavía no sé responder eso, pero estoy aprendiendo cada día más 📚 ¡Pregúntame otra cosa!';
+        }
+
+        function enviarMensaje() {
+            const input = document.getElementById('userInput');
+            const texto = input.value.trim();
+            if (texto === '') return;
+            
+            const chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML += `<div class="message user">Tú: ${texto}</div>`;
+            
+            setTimeout(() => {
+                const respuesta = obtenerRespuesta(texto);
+                chatBox.innerHTML += `<div class="message robot">Robot: ${respuesta}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 400);
+            
+            input.value = '';
+        }
+
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') enviarMensaje();
+        });
+    </script>
+</body>
+</html>

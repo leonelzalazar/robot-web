@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZALABOT 🤖</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #00e0c6;
+            margin: 10px 0;
+            font-size: 28px;
+        }
+        /* 🤖 CARA DEL ROBOT */
+        .robot-face {
+            width: 180px;
+            height: 180px;
+            background: #111;
+            border: 4px solid #00e0c6;
+            border-radius: 30px;
+            margin: 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: flotar 3s ease-in-out infinite;
+        }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .ojos {
+            display: flex;
+            gap: 35px;
+            margin-bottom: 20px;
+        }
+        .ojo {
+            width: 35px;
+            height: 35px;
+            background: #00e0c6;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .boca {
+            width: 60px;
+            height: 20px;
+            border-bottom: 4px solid #00e0c6;
+            border-radius: 0 0 40px 40px;
+            transition: all 0.3s ease;
+        }
+        /* 😊 EXPRESIONES */
+        .feliz .boca {
+            height: 30px;
+        }
+        .pensativo .ojo {
+            height: 20px;
+        }
+        .sorprendido .ojo {
+            width: 45px;
+            height: 45px;
+        }
+        .triste .boca {
+            border-bottom: none;
+            border-top: 4px solid #00e0c6;
+            border-radius: 40px 40px 0 0;
+        }
+        .chat-box {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 250px;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+        .user {
+            background-color: #2a2a2a;
+        }
+        .robot {
+            color: #00e0c6;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #00e0c6;
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🤖 ZALABOT</h1>
+    
+    <!-- 🤖 LA CARA ANIMADA -->
+    <div class="robot-face" id="caraRobot">
+        <div class="ojos">
+            <div class="ojo"></div>
+            <div class="ojo"></div>
+        </div>
+        <div class="boca"></div>
+    </div>
+    
+    <div class="chat-box" id="chatBox">
+        <div class="message robot">Robot: ¡Hola! Estoy recién creado 😊 ¡Preguntame lo que quieras!</div>
+    </div>
+    
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Escribí aquí...">
+        <button onclick="enviarMensaje()">Enviar</button>
+    </div>
+
+    <script>
+        const cara = document.getElementById('caraRobot');
+        
+        // 😊 CAMBIAR EXPRESIÓN
+        function cambiarExpresion(tipo) {
+            cara.classList.remove('feliz','pensativo','sorprendido','triste');
+            cara.classList.add(tipo);
+        }
+        
+        // 😉 PARPADEO AUTOMÁTICO
+        function parpadear() {
+            const ojos = document.querySelectorAll('.ojo');
+            ojos.forEach(o => o.style.height = '5px');
+            setTimeout(() => ojos.forEach(o => o.style.height = '35px'), 150);
+            setTimeout(parpadear, Math.random()*3000 + 2000);
+        }
+        parpadear();
+        
+        function obtenerRespuesta(texto) {
+            const t = texto.toLowerCase();
+            
+            if (t.includes('hola')) {
+                cambiarExpresion('feliz');
+                return '¡Hola! ¿Cómo estás? 😊';
+            }
+            if (t.includes('buenos días')) {
+                cambiarExpresion('feliz');
+                return '¡Buenos días! Que tengas un día increíble ☀️';
+            }
+            if (t.includes('sorpresa') || t.includes('en serio')) {
+                cambiarExpresion('sorprendido');
+                return '¡¿En serio?! ¡Qué sorpresa! 😮';
+            }
+            if (t.includes('triste') || t.includes('mal')) {
+                cambiarExpresion('triste');
+                return 'Lo siento mucho 😟 Todo va a mejorar, verás 💪';
+            }
+            if (t.includes('pensás') || t.includes('qué piensas')) {
+                cambiarExpresion('pensativo');
+                return 'Mmm... déjame pensar 🤔';
+            }
+            cambiarExpresion('feliz');
+            return 'Todavía no sé responder eso, pero estoy aprendiendo cada día más 📚';
+        }
+
+        function enviarMensaje() {
+            const input = document.getElementById('userInput');
+            const texto = input.value.trim();
+            if (texto === '') return;
+            
+            const chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML += `<div class="message user">Tú: ${texto}</div>`;
+            
+            setTimeout(() => {
+                const respuesta = obtenerRespuesta(texto);
+                chatBox.innerHTML += `<div class="message robot">Robot: ${respuesta}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 400);
+            
+            input.value = '';
+        }
+
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') enviarMensaje();
+        });
+    </script>
+</body>
+</html>
